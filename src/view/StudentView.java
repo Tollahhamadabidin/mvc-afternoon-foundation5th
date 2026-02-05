@@ -5,26 +5,25 @@ import org.nocrala.tools.texttablefmt.BorderStyle;
 import org.nocrala.tools.texttablefmt.CellStyle;
 import org.nocrala.tools.texttablefmt.Table;
 
+import java.util.List;
+
 public class StudentView {
 
-    public void displayStudent(Student student){
+    public void displayStudent(List<Student> students){
         Table table = new Table(
                 3, BorderStyle.CLASSIC
         );
-        table.addCell("Student Details", new CellStyle(CellStyle.HorizontalAlign.center), 3);
 
-//        Student data
-//        student ID
         table.addCell("ID");
-        table.addCell(student.getId().toString(), 2);
-
-//        Student Name
         table.addCell("Name");
-        table.addCell(student.getName(), 2);
+        table.addCell("DateOfBirth");
 
-//        Student DateOfBirth
-        table.addCell("DATE OF BIRTH");
-        table.addCell(student.getDateOfBirth().toString(),2);
+        students.forEach(student -> {
+            table.addCell(student.getId().toString());
+            table.addCell(student.getName());
+            table.addCell(student.getDateOfBirth().toString());
+        });
+//
 
         System.out.println(table.render());
 
